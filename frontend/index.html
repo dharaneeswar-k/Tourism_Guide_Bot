@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TN Heritage AI | Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css?v=3.5">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <h2 class="logo-text-gradient">Heritage.AI</h2>
+                </div>
+                <button class="btn-new-chat" id="btn-new-chat">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="history-label">Your History (Cloud)</div>
+                <div id="history-list" class="history-list">
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar-circle"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-info">
+                        <span class="name" id="user-display-name">Guest</span>
+                        <span class="status">Online</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn btn-link text-muted btn-sm ms-auto" title="Logout"><i
+                        class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobile-overlay"></div>
+
+        <main class="main-content">
+            <header class="top-nav d-md-none">
+                <button class="btn-icon" id="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+                <span class="mobile-brand">Heritage.AI</span>
+                <button class="btn-icon" id="mobile-new-chat"><i class="fa-solid fa-plus"></i></button>
+            </header>
+
+            <div class="chat-viewport" id="chat-container">
+                <div id="welcome-screen" class="welcome-screen">
+
+                    <h1>Tamil Nadu Heritage</h1>
+                    <p class="subtitle">AI-Powered • Multilingual • Voice Enabled</p>
+
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" onclick="app.sendParams('Plan a 3-day trip to Thanjavur')">
+                            <i class="fa-solid fa-route"></i>
+                            <span>Plan a 3-day trip to Thanjavur</span>
+                        </button>
+                        <button class="suggestion-card" onclick="app.sendParams('Tell me about the Chola Dynasty')">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>History of Chola Dynasty</span>
+                        </button>
+                        <button class="suggestion-card" onclick="app.sendParams('Best food in Madurai?')">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span>Best food in Madurai?</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="input-section">
+                <div class="input-wrapper glass-panel">
+
+
+                    <textarea id="user-input" rows="1" placeholder="Ask anything... (Tamil or English)"></textarea>
+
+                    <div class="input-tools">
+                        <input type="file" id="image-input" hidden accept="image/*">
+                        <button class="btn-tool" id="image-btn" title="Upload Image"><i
+                                class="fa-regular fa-image"></i></button>
+                        <button class="btn-tool" id="mic-btn" title="Voice"><i
+                                class="fa-solid fa-microphone"></i></button>
+                    </div>
+
+                    <button class="btn-send" id="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <button id="map-fab" class="map-fab" onclick="toggleMap()" title="Explore Heritage Map">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Map</span>
+    </button>
+
+    <div id="map-overlay-container" class="map-overlay-container hidden">
+        <iframe src="map.html" id="map-frame" frameborder="0"></iframe>
+        <button class="close-map-btn" onclick="toggleMap()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="js/auth.js?v=3.6"></script>
+    <script src="js/api.js?v=3.6"></script>
+    <script src="js/voice.js?v=3.6"></script>
+    <script src="js/chat.js?v=3.6"></script>
+    <script src="js/map.js?v=3.6"></script> 
+    <script src="js/app.js?v=3.6"></script>
+</body>
+
+</html>

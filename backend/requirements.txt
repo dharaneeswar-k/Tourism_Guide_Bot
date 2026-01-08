@@ -1,0 +1,14 @@
+flask
+flask-cors
+python-dotenv
+google-genai
+gTTS
+deep-translator
+folium
+openrouteservice
+geopy
+pymongo
+bcrypt
+pyjwt
+dnspython
+certifi
